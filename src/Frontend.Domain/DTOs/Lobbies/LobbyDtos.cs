@@ -2,7 +2,7 @@ namespace Frontend.Domain.DTOs.Lobbies;
 
 // Mirrors LobbyService (SCRUM-96 to SCRUM-100). Through the edge: /api/lobbyservice/...
 
-// Body of POST /lobbies. AnswerTimeSeconds 15/30/45/60, Rounds 5/10/15/20, MaxPlayers 2-8.
+// Body of POST /lobbies. AnswerTimeSeconds 15/30/45/60, Rounds 1/5/10/15/20, MaxPlayers 2-8.
 public record CreateLobbyRequest(int CategoryId, int AnswerTimeSeconds, int Rounds, int MaxPlayers, bool IsPrivate);
 
 // Body of POST /lobbies/join-by-code. Matched case-insensitively.

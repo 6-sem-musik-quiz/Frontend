@@ -38,8 +38,8 @@ public class FrontPageLobbyTests : BunitContext
 
         _music.GetPlaylistsAsync(Arg.Any<CancellationToken>()).Returns([
             new PlaylistDto(1, "100 hits", 100),
-            new PlaylistDto(2, "Lille", 12),   // 12 songs: 5 and 10 rounds only
-            new PlaylistDto(3, "Tom", 3)       // too few for any game
+            new PlaylistDto(2, "Lille", 12),   // 12 songs: 1, 5 and 10 rounds only
+            new PlaylistDto(3, "Tom", 1)       // too few for any game (1 round needs 2 songs)
         ]);
         _lobbies.CreateLobbyAsync(Arg.Any<CreateLobbyRequest>(), Arg.Any<CancellationToken>())
             .Returns(new LobbyDto(NewLobbyId, null, 1, false, new LobbySettingsDto(1, "100 hits", 30, 10, 4), [], "Waiting"));

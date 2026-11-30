@@ -73,7 +73,7 @@ else
 
         @if (!RoundsAllowed(RoundOptions[0]))
         {
-            <p class="small text-danger" data-testid="too-few-songs">@T("Playlisten har for få sange til et spil (mindst 6).", "The playlist has too few songs for a game (at least 6).")</p>
+            <p class="small text-danger" data-testid="too-few-songs">@T("Playlisten har for få sange til et spil (mindst 2).", "The playlist has too few songs for a game (at least 2).")</p>
         }
 
         <LoadingButton Type="submit" CssClass="btn-primary w-100" IsLoading="_creating" LoadingText="@T("Opretter…", "Creating…")"
@@ -83,7 +83,7 @@ else
 
 @code {
     private static readonly int[] AnswerTimes = [15, 30, 45, 60];
-    private static readonly int[] RoundOptions = [5, 10, 15, 20];
+    private static readonly int[] RoundOptions = [1, 5, 10, 15, 20];
 
     private List<PlaylistDto>? _playlists;
     private int _playlistId;
